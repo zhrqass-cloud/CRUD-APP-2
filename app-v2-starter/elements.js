@@ -17,6 +17,7 @@ const liveInput = document.getElementById("live");
 const countBox = document.getElementById("count");
 const statusBox = document.getElementById("status");
 const list = document.getElementById("posts");
+const postPreview = document.getElementById("post-preview");
 
 // null: the form creates a new post. A number: the form edits this post.
 let editingId = null;

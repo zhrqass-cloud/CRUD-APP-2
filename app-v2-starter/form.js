@@ -60,6 +60,7 @@ function startEdit(post) {
   textInput.value = post.text;
 
   updateTextCount();
+  updatePostPreview();
 
   titleInput.focus();
 }
@@ -79,6 +80,7 @@ function resetForm() {
   formMessage.textContent = "";
 
   updateTextCount();
+  updatePostPreview();
 }
 
 
@@ -141,4 +143,35 @@ async function deletePost(id) {
   } catch (error) {
     showError(error.message);
   }
+}
+
+
+// Extra Feature: Live Post Preview
+// Allows users to see how their post will look before publishing.
+// The preview updates automatically while typing.
+// It also displays the author, title, and post text.
+
+function updatePostPreview() {
+  postPreview.innerHTML = "";
+
+  const title = titleInput.value.trim();
+  const text = textInput.value.trim();
+  const author = authorInput.value.trim();
+
+  if (!title && !text) {
+    return;
+  }
+
+  const previewTitle = createElement("h3", title || "Post title");
+  const previewText = createElement("p", text || "Post text");
+  const previewAuthor = createElement(
+    "small",
+    "Preview by " + (author || "Your name")
+  );
+
+  postPreview.append(
+    previewTitle,
+    previewText,
+    previewAuthor
+  );
 }

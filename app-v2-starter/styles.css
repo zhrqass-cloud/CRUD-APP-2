@@ -161,3 +161,85 @@ h1 small {
 .edited {
   color: #92400e;
 }
+
+
+
+
+
+/* Extra Feature: Live Post Preview */
+
+#post-preview {
+  margin-top: 16px;
+  padding: 18px;
+  background: linear-gradient(135deg, #f3e8ff, #fdf2f8);
+  border: 1px solid #d8b4fe;
+  border-left: 5px solid #9333ea;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(147, 51, 234, 0.08);
+}
+
+#post-preview:empty {
+  display: none;
+}
+
+#post-preview::before {
+  content: "✨ LIVE POST PREVIEW";
+  display: block;
+  margin-bottom: 14px;
+  color: #2032d2;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+#post-preview h3 {
+  margin: 0 0 8px;
+  color: #581c87;
+  font-size: 18px;
+}
+
+#post-preview p {
+  margin: 0 0 12px;
+  color: #4b3860;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#post-preview small {
+  display: block;
+  color: #9333a8;
+  border-top: 1px solid #e9d5ff;
+  padding-top: 10px;
+}
+
+
+/* Extra Feature: Like / Favourite Button */
+
+button.like-button {
+  margin-top: 12px;
+  padding: 8px 16px;
+  color: #be4565;
+  background: #fff0f3;
+  border: 1px solid #f3b6c5;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+button.like-button:hover {
+  background: #c76c83;
+  border-color: #e88da5;
+  transform: translateY(-2px);
+}
+
+button.like-button:active {
+  transform: scale(0.96);
+}
+
+/* Liked state */
+button.like-button:focus {
+  outline: 2px solid #e88da5;
+  outline-offset: 2px;
+}
+

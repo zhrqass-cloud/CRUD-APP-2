@@ -15,5 +15,11 @@ liveInput.addEventListener("change", toggleLive);
 // TODO Step 6: on "input" of textInput, call updateTextCount
 textInput.addEventListener("input", updateTextCount);
 
+// Extra Feature: Live Post Preview
+// Updates the preview whenever the author, title, or text changes.
+titleInput.addEventListener("input", updatePostPreview);
+textInput.addEventListener("input", updatePostPreview);
+authorInput.addEventListener("input", updatePostPreview);
+
 resetForm();
 loadPosts();
